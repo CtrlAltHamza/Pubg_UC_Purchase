@@ -212,31 +212,7 @@ export default function Orders() {
                   </div>
                 </div>
 
-                {/* Action for pending */}
-                {order.status === 'pending' && (
-                  <a
-                    href="https://wa.me/923001234567"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '6px',
-                      marginTop: '10px',
-                      background: 'rgba(37,211,102,0.1)',
-                      border: '1px solid rgba(37,211,102,0.3)',
-                      borderRadius: '10px',
-                      padding: '8px',
-                      color: '#25d366',
-                      textDecoration: 'none',
-                      fontSize: '12px',
-                      fontWeight: '600',
-                    }}
-                  >
-                    💬 Send Payment Proof on WhatsApp
-                  </a>
-                )}
+
               </div>
             )
           })}

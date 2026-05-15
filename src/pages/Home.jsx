@@ -257,41 +257,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Contact/WhatsApp */}
-      <div style={{
-        background: 'linear-gradient(135deg, rgba(37,211,102,0.1), rgba(37,211,102,0.05))',
-        border: '1px solid rgba(37,211,102,0.3)',
-        borderRadius: '16px',
-        padding: '16px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-      }}>
-        <div>
-          <div style={{ fontWeight: '600', fontSize: '14px', color: '#25d366', marginBottom: '4px' }}>
-            💬 Need Help?
-          </div>
-          <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
-            Chat with us on WhatsApp
-          </div>
-        </div>
-        <a
-          href="https://wa.me/923001234567"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            background: '#25d366',
-            color: 'white',
-            padding: '8px 16px',
-            borderRadius: '10px',
-            fontSize: '13px',
-            fontWeight: '600',
-            textDecoration: 'none',
-          }}
-        >
-          Chat Now
-        </a>
-      </div>
+
 
     </div>
   )

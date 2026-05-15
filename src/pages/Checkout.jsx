@@ -6,34 +6,34 @@ const paymentMethods = [
   {
     id: 'jazzcash',
     name: 'JazzCash',
-    number: '0300-1234567',
+    number: 'Available at Checkout',
     color: '#e11d48',
     icon: '📱',
-    instructions: 'Send payment to the JazzCash number above and attach screenshot.',
+    instructions: 'Select this to pay via JazzCash app.',
   },
   {
     id: 'easypaisa',
     name: 'EasyPaisa',
-    number: '0312-9876543',
+    number: 'Available at Checkout',
     color: '#16a34a',
     icon: '💚',
-    instructions: 'Transfer via EasyPaisa Mobile Account and take screenshot.',
+    instructions: 'Select this to pay via EasyPaisa app.',
   },
   {
     id: 'bank',
     name: 'Bank Transfer',
-    number: 'HBL: 0234-5678901-1',
+    number: 'Available at Checkout',
     color: '#2563eb',
     icon: '🏦',
-    instructions: 'Transfer to HBL account. Include your Player ID in reference.',
+    instructions: 'Select this to transfer via online banking.',
   },
   {
     id: 'crypto',
     name: 'USDT (TRC20)',
-    number: 'TXxxxxxxxxxxxxxx',
+    number: 'Available at Checkout',
     color: '#0891b2',
     icon: '🪙',
-    instructions: 'Send USDT on Tron network to the address above.',
+    instructions: 'Select this to pay via Crypto.',
   },
 ]
 
@@ -54,9 +54,14 @@ export default function Checkout() {
 
   const validate = () => {
     const e = {}
-    if (!form.playerId.trim()) e.playerId = 'Player ID is required'
-    else if (!/^\d{8,12}$/.test(form.playerId.trim())) e.playerId = 'Enter valid PUBG Player ID (8-12 digits)'
+    const idVal = form.playerId.trim()
+    if (!idVal) e.playerId = 'Player ID is required'
+    else if (!/^\d{8,12}$/.test(idVal)) e.playerId = 'Must be an 8-12 digit number'
+    else if (idVal.startsWith('0') || idVal.startsWith('1')) e.playerId = 'Invalid PUBG ID format'
+    
     if (!form.playerName.trim()) e.playerName = 'Player name is required'
+    else if (form.playerName.trim().length < 3) e.playerName = 'Name too short'
+    
     setErrors(e)
     return Object.keys(e).length === 0
   }
@@ -147,26 +152,7 @@ export default function Checkout() {
           </div>
         </div>
 
-        <a
-          href="https://wa.me/923001234567?text=Hi! I just placed an order for PUBG UC."
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            background: '#25d366',
-            color: 'white',
-            padding: '14px 32px',
-            borderRadius: '12px',
-            fontWeight: '600',
-            textDecoration: 'none',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            width: '100%',
-            justifyContent: 'center',
-          }}
-        >
-          💬 Send Payment Proof on WhatsApp
-        </a>
+
 
         <button
           onClick={() => { setStep(1); setForm({ playerId: '', playerName: '', server: '' }); setSelectedPayment(null); navigate('/shop') }}
@@ -473,23 +459,7 @@ export default function Checkout() {
                     <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>
                       {method.instructions}
                     </div>
-                    <button
-                      onClick={(e) => { e.stopPropagation(); copyNumber(method.number) }}
-                      style={{
-                        background: `${method.color}20`,
-                        border: `1px solid ${method.color}40`,
-                        borderRadius: '8px',
-                        padding: '6px 12px',
-                        color: method.color,
-                        fontSize: '12px',
-                        cursor: 'pointer',
-                        display: 'flex', alignItems: 'center', gap: '6px',
-                        fontFamily: 'var(--font-main)',
-                      }}
-                    >
-                      <Copy size={12} />
-                      {copied ? 'Copied!' : 'Copy Number'}
-                    </button>
+
                   </div>
                 )}
               </div>
