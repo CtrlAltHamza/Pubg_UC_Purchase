@@ -1,12 +1,55 @@
 import { NavLink, useLocation } from 'react-router-dom'
-import { Home, ShoppingBag, ShoppingCart, Package } from 'lucide-react'
+import { Home, ShoppingBag, Search, Package } from 'lucide-react'
 
 const navItems = [
   { to: '/', icon: Home, label: 'Home' },
   { to: '/shop', icon: ShoppingBag, label: 'Shop' },
-  { to: '/checkout', icon: ShoppingCart, label: 'Checkout' },
+  { to: '/checker', icon: Search, label: 'ID Check' },
   { to: '/orders', icon: Package, label: 'Orders' },
 ]
+
+// Official PUBG UC Coin SVG Logo
+export function UCLogo({ size = 36 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="ucGold" cx="40%" cy="35%" r="60%">
+          <stop offset="0%" stopColor="#FFE566" />
+          <stop offset="40%" stopColor="#F5A623" />
+          <stop offset="100%" stopColor="#C87000" />
+        </radialGradient>
+        <radialGradient id="ucShine" cx="35%" cy="30%" r="50%">
+          <stop offset="0%" stopColor="#FFFDE0" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#F5A623" stopOpacity="0" />
+        </radialGradient>
+        <filter id="ucGlow">
+          <feGaussianBlur stdDeviation="2" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      {/* Outer ring */}
+      <circle cx="50" cy="50" r="48" fill="#8B5E00" />
+      {/* Main coin */}
+      <circle cx="50" cy="50" r="44" fill="url(#ucGold)" />
+      {/* Shine overlay */}
+      <circle cx="50" cy="50" r="44" fill="url(#ucShine)" />
+      {/* Inner ring groove */}
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#C87000" strokeWidth="2" strokeOpacity="0.6" />
+      {/* UC Text */}
+      <text
+        x="50" y="57"
+        textAnchor="middle"
+        fontFamily="Arial Black, sans-serif"
+        fontWeight="900"
+        fontSize="26"
+        fill="#5C3800"
+        letterSpacing="-1"
+      >UC</text>
+      {/* Top highlight */}
+      <ellipse cx="38" cy="32" rx="12" ry="6" fill="white" fillOpacity="0.25" transform="rotate(-30, 38, 32)" />
+    </svg>
+  )
+}
 
 export default function Layout({ children }) {
   const location = useLocation()
@@ -29,8 +72,8 @@ export default function Layout({ children }) {
         position: 'sticky',
         top: 0,
         zIndex: 50,
-        padding: '12px 20px',
-        background: 'rgba(4, 6, 16, 0.9)',
+        padding: '10px 20px',
+        background: 'rgba(4, 6, 16, 0.92)',
         backdropFilter: 'blur(20px)',
         borderBottom: '1px solid rgba(0, 212, 255, 0.15)',
         display: 'flex',
@@ -38,24 +81,14 @@ export default function Layout({ children }) {
         justifyContent: 'space-between',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <div style={{
-            width: '36px', height: '36px',
-            background: 'linear-gradient(135deg, #00d4ff, #a855f7)',
-            borderRadius: '10px',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: '18px', fontWeight: '800',
-            fontFamily: 'var(--font-heading)',
-            boxShadow: '0 0 20px rgba(0,212,255,0.4)',
-          }}>
-            UC
-          </div>
+          <UCLogo size={40} />
           <div>
             <div style={{
               fontFamily: 'var(--font-heading)',
               fontSize: '18px',
               fontWeight: '700',
               letterSpacing: '1px',
-              background: 'linear-gradient(135deg, #00d4ff, #a855f7)',
+              background: 'linear-gradient(135deg, #F5A623, #FFE566)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
             }}>
@@ -96,9 +129,9 @@ export default function Layout({ children }) {
         transform: 'translateX(-50%)',
         width: '100%',
         maxWidth: '480px',
-        background: 'rgba(4, 6, 16, 0.95)',
+        background: 'rgba(4, 6, 16, 0.97)',
         backdropFilter: 'blur(20px)',
-        borderTop: '1px solid rgba(0, 212, 255, 0.15)',
+        borderTop: '1px solid rgba(245, 166, 35, 0.2)',
         display: 'flex',
         zIndex: 50,
       }}>
@@ -118,9 +151,9 @@ export default function Layout({ children }) {
                 gap: '3px',
                 textDecoration: 'none',
                 transition: 'all 0.3s ease',
-                color: isActive ? 'var(--neon-blue)' : 'var(--text-muted)',
-                borderTop: isActive ? '2px solid var(--neon-blue)' : '2px solid transparent',
-                background: isActive ? 'rgba(0, 212, 255, 0.05)' : 'transparent',
+                color: isActive ? '#F5A623' : 'var(--text-muted)',
+                borderTop: isActive ? '2px solid #F5A623' : '2px solid transparent',
+                background: isActive ? 'rgba(245,166,35,0.07)' : 'transparent',
               }}
             >
               <Icon size={20} strokeWidth={isActive ? 2.5 : 1.5} />
